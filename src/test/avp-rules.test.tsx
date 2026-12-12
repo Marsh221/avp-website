@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { QueryClient } from "@tanstack/react-query";
 import {
   createMemoryHistory,
@@ -19,10 +21,15 @@ describe("AVP launch safeguards", () => {
   it("only links to a real https Payhip store, or none", () => {
     expect(PAYHIP_STORE_URL === "" || PAYHIP_STORE_URL.startsWith("https://")).toBe(true);
   });
-  it("uses the exact supplied original for the sacred hands exhibition", () => {
-    expect(sacredImage).toBe(original.url);
-    expect(original.original_filename).toBe("sacred-language-of-hands.png");
-    expect(original.content_type).toBe("image/png");
+  it("preserves the deployed WebP while tracking the Lovable original separately", () => {
+    expect(original.url).toBe(
+      "/__l5e/assets-v1/b93044dc-fb9b-4ff4-b905-e8c84d160a52/sacred-language-of-hands.png",
+    );
+    expect(sacredImage).toBe(`${import.meta.env.BASE_URL}images/sacred-language-of-hands.webp`);
+    const artwork = readFileSync("public/images/sacred-language-of-hands.webp");
+    expect(createHash("sha256").update(artwork).digest("hex")).toBe(
+      "bed7d923de5b59d9690ac3911c63b7366e1926dd35092314bef170147ec5e39f",
+    );
   });
 });
 

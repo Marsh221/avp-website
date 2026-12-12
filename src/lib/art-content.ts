@@ -2,6 +2,8 @@ const image = (filename: string) => `${import.meta.env.BASE_URL}images/${filenam
 
 export const heroImage = image("Crimson Moon Over the Mountain Temple.png");
 export const sacredImage = image("sacred-language-of-hands.webp");
+export const catalogueFilename = "avp-collection-catalogue.zip";
+export const catalogueUrl = `${import.meta.env.BASE_URL}downloads/${catalogueFilename}`;
 
 export const collections = [
   {

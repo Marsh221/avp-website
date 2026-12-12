@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowLeft, Download } from "lucide-react";
-import { collections, pageHead } from "@/lib/art-content";
+import { catalogueFilename, catalogueUrl, collections, pageHead } from "@/lib/art-content";
 import { PageIntro } from "@/components/art-gallery";
 import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/collections_/$slug")({
@@ -38,7 +38,7 @@ function Collection() {
           </Link>
           <div className="mt-8">
             <Button asChild variant="editorialOutline">
-              <a href="/downloads/avp-collection-catalogue.zip" download="avp-collection-catalogue.zip">
+              <a href={catalogueUrl} download={catalogueFilename}>
                 <Download /> Download catalogue ZIP
               </a>
             </Button>

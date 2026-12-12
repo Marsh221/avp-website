@@ -13,6 +13,7 @@ export default defineConfig({
       autoSubfolderIndex: true,
       autoStaticPathsDiscovery: true,
       crawlLinks: true,
+      filter: ({ path }) => !path.includes("/downloads/"),
       concurrency: 4,
       retryCount: 2,
       failOnError: true,
