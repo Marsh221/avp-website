@@ -9,12 +9,12 @@ export function CollectionGrid({ selected = "all" }: { selected?: string }) {
         .map((c) => (
           <Link to="/collections/$slug" params={{ slug: c.slug }} className="art-card" key={c.slug}>
             <div className="art-frame">
-              <img src={c.image} alt={c.title} loading="lazy" width="512" height="512" />
+              <img src={c.image} alt={c.title} loading="lazy" width="576" height="1024" />
             </div>
             <div className="art-info">
               <h3>{c.name}</h3>
               <span className="art-meta">
-                01 WORK <ArrowUpRight className="inline size-3 ml-2" />
+                {String(c.artworks.length).padStart(2, "0")} WORKS <ArrowUpRight className="inline size-3 ml-2" />
               </span>
             </div>
           </Link>

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowLeft, Download } from "lucide-react";
-import { catalogueFilename, catalogueUrl, collections, pageHead } from "@/lib/art-content";
+import { ArrowUpRight, ArrowLeft } from "lucide-react";
+import { collections, pageHead } from "@/lib/art-content";
 import { PageIntro } from "@/components/art-gallery";
 import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/collections_/$slug")({
@@ -24,28 +24,50 @@ function Collection() {
       <Link to="/collections" className="editorial-link mb-8">
         <ArrowLeft className="size-4" /> All collections
       </Link>
-      <PageIntro eyebrow="Curated collection · 01 work" title={c.name}>
+      <PageIntro eyebrow={`Curated collection · ${String(c.artworks.length).padStart(2, "0")} artworks`} title={c.name}>
         {c.description}
       </PageIntro>
-      <div className="detail-grid">
-        <img className="detail-art" src={c.image} alt={c.title} />
+      <section className="collection-detail-intro">
         <div>
-          <h2 className="font-display text-5xl mb-6">{c.title}</h2>
-          <p className="body-copy">{c.description}</p>
-          <p className="art-meta my-6">CONCEPT ART · AVP STUDIO</p>
-          <Link to="/shop" className="editorial-link">
-            Shop <ArrowUpRight className="size-4" />
-          </Link>
-          <div className="mt-8">
-            <Button asChild variant="editorialOutline">
-              <a href={catalogueUrl} download={catalogueFilename}>
-                <Download /> Download catalogue ZIP
-              </a>
+          <div className="eyebrow">Featured artwork</div>
+          <h2 className="font-display text-5xl mt-4 mb-5">{c.title}</h2>
+          <p className="body-copy">Explore all four artworks in this AVP collection. Each image is presented in its original vertical composition.</p>
+          <p className="art-meta mt-6">DIGITAL ART COLLECTION · AVP STUDIO</p>
+          <div className="mt-7 flex flex-wrap gap-4">
+            <Button asChild variant="editorial">
+              <Link to="/shop">Visit the shop <ArrowUpRight /></Link>
             </Button>
-            <p className="text-muted-foreground text-sm mt-3">All six collection summaries · No artwork files</p>
+            <Link to="/contact" className="editorial-link">Enquire about this collection</Link>
           </div>
         </div>
-      </div>
+        <img className="collection-feature-art" src={c.image} alt={c.title} />
+      </section>
+      <section className="collection-artworks-section">
+        <div className="section-top">
+          <div>
+            <div className="eyebrow">The complete collection</div>
+            <h2>Four works. One world.</h2>
+          </div>
+          <span className="art-meta">{String(c.artworks.length).padStart(2, "0")} ORIGINAL VISUALS</span>
+        </div>
+        <div className="collection-artworks-grid">
+          {c.artworks.map((artwork, index) => (
+            <figure className="collection-artwork" key={artwork.image}>
+              <div className="collection-artwork-frame">
+                <img src={artwork.image} alt={artwork.title} loading="lazy" width="576" height="1024" />
+              </div>
+              <figcaption>
+                <span className="art-meta">{String(index + 1).padStart(2, "0")} / 04</span>
+                <h3>{artwork.title}</h3>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+      <section className="collection-next-link">
+        <p className="art-meta">DISCOVER MORE FROM AVP</p>
+        <Link to="/collections" className="editorial-link mt-4">Explore all collections <ArrowUpRight className="size-4" /></Link>
+      </section>
     </main>
   );
 }
