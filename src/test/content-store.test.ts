@@ -55,10 +55,7 @@ describe("content store", () => {
     expect(after.artworks.endsWith("\n")).toBe(true);
     expect(JSON.parse(after.artworks)).toHaveLength(25);
     expect((await store.read()).revision).toBe(result.revision);
-    expect(readdirSync(join(root, "src/content")).sort()).toEqual([
-      "artworks.json",
-      "collections.json",
-    ]);
+    expect(readdirSync(join(root, "src/content")).filter((n) => n.endsWith(".tmp"))).toEqual([]);
   });
 
   it("leaves files byte-identical when a change fails validation", async () => {

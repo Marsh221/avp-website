@@ -23,6 +23,7 @@ import { Route as ShopSlugRouteImport } from './routes/shop_.$slug'
 import { Route as StudioIndexRouteImport } from './routes/studio/index'
 import { Route as StudioArtworksRouteImport } from './routes/studio/artworks'
 import { Route as StudioCollectionsRouteImport } from './routes/studio/collections'
+import { Route as StudioProductsRouteImport } from './routes/studio/products'
 import { Route as StudioSettingsRouteImport } from './routes/studio/settings'
 
 const IndexRoute = IndexRouteImport.update({
@@ -96,6 +97,11 @@ const StudioCollectionsRoute = StudioCollectionsRouteImport.update({
   path: '/collections',
   getParentRoute: () => StudioRoute,
 } as any)
+const StudioProductsRoute = StudioProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => StudioRoute,
+} as any)
 const StudioSettingsRoute = StudioSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/shop/$slug': typeof ShopSlugRoute
   '/studio/artworks': typeof StudioArtworksRoute
   '/studio/collections': typeof StudioCollectionsRoute
+  '/studio/products': typeof StudioProductsRoute
   '/studio/settings': typeof StudioSettingsRoute
   '/studio/': typeof StudioIndexRoute
 }
@@ -132,6 +139,7 @@ export interface FileRoutesByTo {
   '/shop/$slug': typeof ShopSlugRoute
   '/studio/artworks': typeof StudioArtworksRoute
   '/studio/collections': typeof StudioCollectionsRoute
+  '/studio/products': typeof StudioProductsRoute
   '/studio/settings': typeof StudioSettingsRoute
   '/studio': typeof StudioIndexRoute
 }
@@ -150,6 +158,7 @@ export interface FileRoutesById {
   '/shop_/$slug': typeof ShopSlugRoute
   '/studio/artworks': typeof StudioArtworksRoute
   '/studio/collections': typeof StudioCollectionsRoute
+  '/studio/products': typeof StudioProductsRoute
   '/studio/settings': typeof StudioSettingsRoute
   '/studio/': typeof StudioIndexRoute
 }
@@ -169,6 +178,7 @@ export interface FileRouteTypes {
     | '/shop/$slug'
     | '/studio/artworks'
     | '/studio/collections'
+    | '/studio/products'
     | '/studio/settings'
     | '/studio/'
   fileRoutesByTo: FileRoutesByTo
@@ -185,6 +195,7 @@ export interface FileRouteTypes {
     | '/shop/$slug'
     | '/studio/artworks'
     | '/studio/collections'
+    | '/studio/products'
     | '/studio/settings'
     | '/studio'
   id:
@@ -202,6 +213,7 @@ export interface FileRouteTypes {
     | '/shop_/$slug'
     | '/studio/artworks'
     | '/studio/collections'
+    | '/studio/products'
     | '/studio/settings'
     | '/studio/'
   fileRoutesById: FileRoutesById
@@ -320,6 +332,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioCollectionsRouteImport
       parentRoute: typeof StudioRoute
     }
+    '/studio/products': {
+      id: '/studio/products'
+      path: '/products'
+      fullPath: '/studio/products'
+      preLoaderRoute: typeof StudioProductsRouteImport
+      parentRoute: typeof StudioRoute
+    }
     '/studio/settings': {
       id: '/studio/settings'
       path: '/settings'
@@ -333,6 +352,7 @@ declare module '@tanstack/react-router' {
 interface StudioRouteChildren {
   StudioArtworksRoute: typeof StudioArtworksRoute
   StudioCollectionsRoute: typeof StudioCollectionsRoute
+  StudioProductsRoute: typeof StudioProductsRoute
   StudioSettingsRoute: typeof StudioSettingsRoute
   StudioIndexRoute: typeof StudioIndexRoute
 }
@@ -340,6 +360,7 @@ interface StudioRouteChildren {
 const StudioRouteChildren: StudioRouteChildren = {
   StudioArtworksRoute: StudioArtworksRoute,
   StudioCollectionsRoute: StudioCollectionsRoute,
+  StudioProductsRoute: StudioProductsRoute,
   StudioSettingsRoute: StudioSettingsRoute,
   StudioIndexRoute: StudioIndexRoute,
 }

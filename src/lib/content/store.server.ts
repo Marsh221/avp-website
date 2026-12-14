@@ -1,6 +1,7 @@
-import { createHash, randomBytes } from "node:crypto";
-import { access, open, readdir, readFile, rename, rm } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { writeFileAtomic } from "@/lib/fs-atomic.server";
 import { ContentError } from "./mutations";
 import { contentSchema, type ContentData } from "./schema";
 
@@ -50,26 +51,6 @@ export function createContentStore(root = process.cwd()) {
     return { data, revision: revisionOf(raw) };
   }
 
-  async function writeAtomic(file: string, text: string) {
-    const tmp = path.join(
-      path.dirname(file),
-      `.${path.basename(file)}.${randomBytes(6).toString("hex")}.tmp`,
-    );
-    const handle = await open(tmp, "wx", 0o644);
-    try {
-      await handle.writeFile(text, "utf8");
-      await handle.sync();
-    } finally {
-      await handle.close();
-    }
-    try {
-      await rename(tmp, file);
-    } catch (error) {
-      await rm(tmp, { force: true });
-      throw error;
-    }
-  }
-
   async function assertImagesExist(data: ContentData) {
     const paths = new Set([
       ...data.collections.map((c) => c.coverImage),
@@ -114,9 +95,9 @@ export function createContentStore(root = process.cwd()) {
         artworks: JSON.stringify(data.artworks, null, 2) + "\n",
       };
       const before = await readRaw();
-      if (next.artworks !== before.artworks) await writeAtomic(files.artworks, next.artworks);
+      if (next.artworks !== before.artworks) await writeFileAtomic(files.artworks, next.artworks);
       if (next.collections !== before.collections)
-        await writeAtomic(files.collections, next.collections);
+        await writeFileAtomic(files.collections, next.collections);
       return { ...result, data, revision: revisionOf(next) };
     };
     const job = queue.then(run, run);

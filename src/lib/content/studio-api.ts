@@ -42,7 +42,8 @@ export function isAllowedStudioRequest(request: Request): boolean {
   return origin === null || origin === url.origin;
 }
 
-async function localStore() {
+/** Dev-only, local-request-only access to the content store. Shared by product functions. */
+export async function localStore() {
   if (!import.meta.env.DEV) throw new Error("The studio is only available in local development.");
   const { getRequest } = await import("@tanstack/react-start/server");
   if (!isAllowedStudioRequest(getRequest())) {
@@ -55,7 +56,7 @@ async function localStore() {
   return sharedStore;
 }
 
-async function guarded<T extends object>(
+export async function guarded<T extends object>(
   action: () => Promise<{ data: ContentData; revision: string } & T>,
   message: (r: T) => string,
 ): Promise<StudioResult<T>> {
