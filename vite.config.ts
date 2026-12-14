@@ -1,12 +1,12 @@
 // @lovable.dev/vite-tanstack-config supplies the shared TanStack, React, Tailwind,
-// TypeScript-path, and Nitro plugins. Keep the GitHub Pages overrides in this file.
+// TypeScript-path, and Nitro plugins. Keep the GitHub Pages overrides conditional.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { nitro } from "nitro/vite";
 
 export default defineConfig({
   tanstackStart: {
-    // Use a Node-compatible Nitro preset during prerendering so the build can
-    // generate static HTML for GitHub Pages.
+    // Preserve prerendering for GitHub Pages while Nitro selects the
+    // deployment preset automatically on Vercel.
     server: { entry: "server" },
     prerender: {
       enabled: true,
@@ -20,9 +20,9 @@ export default defineConfig({
     },
   },
   vite: {
-    // GitHub project Pages serves this repository beneath this path.
-    base: "/avp-website/",
-    // Override the wrapper's default Cloudflare preset for static prerendering.
-    plugins: [nitro({ preset: "node-server" })],
+    // GitHub Pages hosts this repo in a subdirectory; Vercel serves from root.
+    base: process.env.VERCEL ? "/" : "/avp-website/",
+    // Let Nitro detect Vercel and select its Vercel Functions preset.
+    plugins: [nitro()],
   },
 });
