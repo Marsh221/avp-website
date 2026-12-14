@@ -16,9 +16,14 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as StudioRouteImport } from './routes/studio'
 import { Route as ArtworkSacredLanguageOfTheHandsRouteImport } from './routes/artwork/sacred-language-of-the-hands'
 import { Route as CollectionsSlugRouteImport } from './routes/collections_.$slug'
 import { Route as ShopSlugRouteImport } from './routes/shop_.$slug'
+import { Route as StudioIndexRouteImport } from './routes/studio/index'
+import { Route as StudioArtworksRouteImport } from './routes/studio/artworks'
+import { Route as StudioCollectionsRouteImport } from './routes/studio/collections'
+import { Route as StudioSettingsRouteImport } from './routes/studio/settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -55,6 +60,11 @@ const ShopRoute = ShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArtworkSacredLanguageOfTheHandsRoute =
   ArtworkSacredLanguageOfTheHandsRouteImport.update({
     id: '/artwork/sacred-language-of-the-hands',
@@ -71,6 +81,26 @@ const ShopSlugRoute = ShopSlugRouteImport.update({
   path: '/shop/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioIndexRoute = StudioIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioArtworksRoute = StudioArtworksRouteImport.update({
+  id: '/artworks',
+  path: '/artworks',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioCollectionsRoute = StudioCollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioSettingsRoute = StudioSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => StudioRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -80,9 +110,14 @@ export interface FileRoutesByFullPath {
   '/explore': typeof ExploreRoute
   '/services': typeof ServicesRoute
   '/shop': typeof ShopRoute
+  '/studio': typeof StudioRouteWithChildren
   '/artwork/sacred-language-of-the-hands': typeof ArtworkSacredLanguageOfTheHandsRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/studio/artworks': typeof StudioArtworksRoute
+  '/studio/collections': typeof StudioCollectionsRoute
+  '/studio/settings': typeof StudioSettingsRoute
+  '/studio/': typeof StudioIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -95,6 +130,10 @@ export interface FileRoutesByTo {
   '/artwork/sacred-language-of-the-hands': typeof ArtworkSacredLanguageOfTheHandsRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/studio/artworks': typeof StudioArtworksRoute
+  '/studio/collections': typeof StudioCollectionsRoute
+  '/studio/settings': typeof StudioSettingsRoute
+  '/studio': typeof StudioIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -105,9 +144,14 @@ export interface FileRoutesById {
   '/explore': typeof ExploreRoute
   '/services': typeof ServicesRoute
   '/shop': typeof ShopRoute
+  '/studio': typeof StudioRouteWithChildren
   '/artwork/sacred-language-of-the-hands': typeof ArtworkSacredLanguageOfTheHandsRoute
   '/collections_/$slug': typeof CollectionsSlugRoute
   '/shop_/$slug': typeof ShopSlugRoute
+  '/studio/artworks': typeof StudioArtworksRoute
+  '/studio/collections': typeof StudioCollectionsRoute
+  '/studio/settings': typeof StudioSettingsRoute
+  '/studio/': typeof StudioIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -119,9 +163,14 @@ export interface FileRouteTypes {
     | '/explore'
     | '/services'
     | '/shop'
+    | '/studio'
     | '/artwork/sacred-language-of-the-hands'
     | '/collections/$slug'
     | '/shop/$slug'
+    | '/studio/artworks'
+    | '/studio/collections'
+    | '/studio/settings'
+    | '/studio/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -134,6 +183,10 @@ export interface FileRouteTypes {
     | '/artwork/sacred-language-of-the-hands'
     | '/collections/$slug'
     | '/shop/$slug'
+    | '/studio/artworks'
+    | '/studio/collections'
+    | '/studio/settings'
+    | '/studio'
   id:
     | '__root__'
     | '/'
@@ -143,9 +196,14 @@ export interface FileRouteTypes {
     | '/explore'
     | '/services'
     | '/shop'
+    | '/studio'
     | '/artwork/sacred-language-of-the-hands'
     | '/collections_/$slug'
     | '/shop_/$slug'
+    | '/studio/artworks'
+    | '/studio/collections'
+    | '/studio/settings'
+    | '/studio/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -156,6 +214,7 @@ export interface RootRouteChildren {
   ExploreRoute: typeof ExploreRoute
   ServicesRoute: typeof ServicesRoute
   ShopRoute: typeof ShopRoute
+  StudioRoute: typeof StudioRouteWithChildren
   ArtworkSacredLanguageOfTheHandsRoute: typeof ArtworkSacredLanguageOfTheHandsRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
   ShopSlugRoute: typeof ShopSlugRoute
@@ -212,6 +271,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/artwork/sacred-language-of-the-hands': {
       id: '/artwork/sacred-language-of-the-hands'
       path: '/artwork/sacred-language-of-the-hands'
@@ -233,8 +299,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio/': {
+      id: '/studio/'
+      path: '/'
+      fullPath: '/studio/'
+      preLoaderRoute: typeof StudioIndexRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/studio/artworks': {
+      id: '/studio/artworks'
+      path: '/artworks'
+      fullPath: '/studio/artworks'
+      preLoaderRoute: typeof StudioArtworksRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/studio/collections': {
+      id: '/studio/collections'
+      path: '/collections'
+      fullPath: '/studio/collections'
+      preLoaderRoute: typeof StudioCollectionsRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/studio/settings': {
+      id: '/studio/settings'
+      path: '/settings'
+      fullPath: '/studio/settings'
+      preLoaderRoute: typeof StudioSettingsRouteImport
+      parentRoute: typeof StudioRoute
+    }
   }
 }
+
+interface StudioRouteChildren {
+  StudioArtworksRoute: typeof StudioArtworksRoute
+  StudioCollectionsRoute: typeof StudioCollectionsRoute
+  StudioSettingsRoute: typeof StudioSettingsRoute
+  StudioIndexRoute: typeof StudioIndexRoute
+}
+
+const StudioRouteChildren: StudioRouteChildren = {
+  StudioArtworksRoute: StudioArtworksRoute,
+  StudioCollectionsRoute: StudioCollectionsRoute,
+  StudioSettingsRoute: StudioSettingsRoute,
+  StudioIndexRoute: StudioIndexRoute,
+}
+
+const StudioRouteWithChildren =
+  StudioRoute._addFileChildren(StudioRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -244,6 +355,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExploreRoute: ExploreRoute,
   ServicesRoute: ServicesRoute,
   ShopRoute: ShopRoute,
+  StudioRoute: StudioRouteWithChildren,
   ArtworkSacredLanguageOfTheHandsRoute: ArtworkSacredLanguageOfTheHandsRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
   ShopSlugRoute: ShopSlugRoute,
