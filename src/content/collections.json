@@ -1,0 +1,68 @@
+[
+  {
+    "id": "dark-fantasy",
+    "slug": "dark-fantasy",
+    "name": "Dark Fantasy",
+    "title": "Beyond the Last Gate",
+    "description": "Ancient kingdoms, fallen rulers and shadowed realms shaped by myth and mystery.",
+    "category": "Fantasy art collections",
+    "coverImage": "images/collections/dark-fantasy/AVP2_Dark_Fantasy_01_2x.webp",
+    "status": "published",
+    "sortOrder": 1
+  },
+  {
+    "id": "fantasy-mythology",
+    "slug": "fantasy-mythology",
+    "name": "Fantasy & Mythology",
+    "title": "Celestial Goddess of Dawn",
+    "description": "Gods, legendary creatures and timeless myths brought into vivid new worlds.",
+    "category": "Mythical art collections",
+    "coverImage": "images/collections/fantasy-mythology/AVP2_Fantasy_Mythology_01_2x.webp",
+    "status": "published",
+    "sortOrder": 2
+  },
+  {
+    "id": "divine-realms",
+    "slug": "divine-realms",
+    "name": "Angels, Gods & Divine Realms",
+    "title": "Golden Ascending Angel",
+    "description": "Radiant celestial beings, sacred architecture and golden visions of the divine.",
+    "category": "Celestial art collections",
+    "coverImage": "images/collections/divine-realms/AVP2_Angels_Gods_Divine_Realms_01_2x.webp",
+    "status": "published",
+    "sortOrder": 3
+  },
+  {
+    "id": "cyberpunk-future-worlds",
+    "slug": "cyberpunk-future-worlds",
+    "name": "Cyberpunk & Future Worlds",
+    "title": "Neon Metropolis",
+    "description": "Neon cities, evolving technology and imagined futures at the edge of humanity.",
+    "category": "Futuristic digital art",
+    "coverImage": "images/collections/cyberpunk-future-worlds/AVP2_Cyberpunk_Future_Worlds_01_2x.webp",
+    "status": "published",
+    "sortOrder": 4
+  },
+  {
+    "id": "nature-elemental-worlds",
+    "slug": "nature-elemental-worlds",
+    "name": "Nature & Elemental Worlds",
+    "title": "The Spirit of the Ancient Forest",
+    "description": "Elemental landscapes where forest, ice, fire and ocean become living worlds.",
+    "category": "Elemental art collections",
+    "coverImage": "images/collections/nature-elemental-worlds/AVP2_Nature_Elemental_Worlds_01_2x.webp",
+    "status": "published",
+    "sortOrder": 5
+  },
+  {
+    "id": "surreal-experimental",
+    "slug": "surreal-experimental",
+    "name": "Surreal & Experimental",
+    "title": "The World Between Dreams",
+    "description": "Dream logic, altered perspectives and experimental visions beyond the ordinary.",
+    "category": "Surreal digital art",
+    "coverImage": "images/collections/surreal-experimental/AVP2_Surreal_Experimental_01_2x.webp",
+    "status": "published",
+    "sortOrder": 6
+  }
+]
