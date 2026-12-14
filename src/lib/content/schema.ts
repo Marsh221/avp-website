@@ -36,14 +36,28 @@ export const artworkSchema = z.strictObject({
   slug,
   collectionId: slug,
   title: z.string().trim().min(1).max(160),
+  description: z.string().trim().min(1).max(2000).optional(),
   image: imagePath,
+  /** Price in the Payhip store currency, up to two decimal places. */
+  price: z
+    .number()
+    .nonnegative()
+    .max(100000)
+    .refine((n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6, "Use at most two decimal places")
+    .optional(),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
   status: contentStatus,
   sortOrder: z.number().int().nonnegative(),
   tags: z.array(z.string().trim().min(1).max(40)).max(20),
-  /** Optional Payhip product page for this artwork (Phase 4). */
-  payhipUrl: z.url({ protocol: /^https$/, hostname: /(^|\.)payhip\.com$/ }).optional(),
+  /** Optional Payhip product page for this artwork. */
+  payhipUrl: z
+    .url({
+      protocol: /^https$/,
+      hostname: /(^|\.)payhip\.com$/,
+      error: "Use an https://payhip.com link",
+    })
+    .optional(),
 });
 
 /** Validates a whole dataset, including cross-record integrity. */

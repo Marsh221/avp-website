@@ -7,7 +7,10 @@ const rows = () => [
   { label: "Payhip storefront", value: PAYHIP_STORE_URL || "Not set" },
   { label: "Studio email", value: studioEmail },
   { label: "Studio availability", value: "Local development only — excluded from production" },
-  { label: "Editing", value: "Not available yet (read-only)" },
+  {
+    label: "Editing",
+    value: "Artworks and collections, saved to src/content by the local dev server",
+  },
 ];
 
 export function StudioSettings() {

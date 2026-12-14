@@ -1,5 +1,6 @@
 import { Link, Outlet } from "@tanstack/react-router";
 import { Images, LayoutDashboard, Library, Settings2, ArrowUpRight } from "lucide-react";
+import { Toaster } from "sonner";
 import "./studio.css";
 
 const nav = [
@@ -35,7 +36,7 @@ export function StudioLayout() {
           ))}
         </nav>
         <div className="studio-sidebar-foot">
-          <span className="studio-pill">Read-only preview</span>
+          <span className="studio-pill">Local editing · dev only</span>
           <Link to="/" className="studio-quiet-link">
             View public site <ArrowUpRight aria-hidden="true" />
           </Link>
@@ -44,6 +45,7 @@ export function StudioLayout() {
       <main className="studio-main">
         <Outlet />
       </main>
+      <Toaster theme="dark" position="bottom-right" richColors closeButton />
     </div>
   );
 }
