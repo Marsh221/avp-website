@@ -24,37 +24,7 @@ export type StudioResult<T> =
   | ({ ok: true; message: string; revision: string; data: ContentData } & T)
   | { ok: false; message: string; fieldErrors: Record<string, string> };
 
-type Store = import("./store.server").ContentStore;
-let sharedStore: Store | undefined; // one store, so all writes share one queue
-
-const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
-
-/**
- * Accepts only requests addressed to localhost (blocks DNS-rebinding hosts) that
- * come from the same origin (blocks other websites posting to the dev server).
- */
-export function isAllowedStudioRequest(request: Request): boolean {
-  const url = new URL(request.url);
-  if (!LOCAL_HOSTS.has(url.hostname)) return false;
-  const site = request.headers.get("sec-fetch-site");
-  if (site !== null && site !== "same-origin") return false;
-  const origin = request.headers.get("origin");
-  return origin === null || origin === url.origin;
-}
-
-/** Dev-only, local-request-only access to the content store. Shared by product functions. */
-export async function localStore() {
-  if (!import.meta.env.DEV) throw new Error("The studio is only available in local development.");
-  const { getRequest } = await import("@tanstack/react-start/server");
-  if (!isAllowedStudioRequest(getRequest())) {
-    throw new Error("Studio requests are accepted only from this machine's own studio pages.");
-  }
-  if (!sharedStore) {
-    const { createContentStore } = await import("./store.server");
-    sharedStore = createContentStore();
-  }
-  return sharedStore;
-}
+export { isAllowedStudioRequest } from "./request-guard";
 
 export async function guarded<T extends object>(
   action: () => Promise<{ data: ContentData; revision: string } & T>,
@@ -80,6 +50,7 @@ export async function guarded<T extends object>(
 }
 
 export const fetchStudioContent = createServerFn({ method: "GET" }).handler(async () => {
+  const { localStore } = await import("./studio-guard.server");
   const store = await localStore();
   const [{ data, revision }, images] = await Promise.all([store.read(), store.listImages()]);
   return { data, revision, images };
@@ -90,6 +61,7 @@ const revision = z.string().regex(/^[a-f0-9]{16}$/);
 export const saveArtworkFn = createServerFn({ method: "POST" })
   .validator(z.object({ revision, artwork: artworkInputSchema }))
   .handler(async ({ data: input }) => {
+    const { localStore } = await import("./studio-guard.server");
     const store = await localStore();
     return guarded(
       () => store.update(input.revision, (d) => saveArtwork(d, input.artwork)),
@@ -100,6 +72,7 @@ export const saveArtworkFn = createServerFn({ method: "POST" })
 export const saveCollectionFn = createServerFn({ method: "POST" })
   .validator(z.object({ revision, collection: collectionInputSchema }))
   .handler(async ({ data: input }) => {
+    const { localStore } = await import("./studio-guard.server");
     const store = await localStore();
     return guarded(
       () => store.update(input.revision, (d) => saveCollection(d, input.collection)),
@@ -110,6 +83,7 @@ export const saveCollectionFn = createServerFn({ method: "POST" })
 export const moveCollectionFn = createServerFn({ method: "POST" })
   .validator(z.object({ revision, id: z.string(), direction: z.enum(["up", "down"]) }))
   .handler(async ({ data: input }) => {
+    const { localStore } = await import("./studio-guard.server");
     const store = await localStore();
     return guarded(
       () => store.update(input.revision, (d) => moveCollection(d, input.id, input.direction)),
@@ -120,6 +94,7 @@ export const moveCollectionFn = createServerFn({ method: "POST" })
 export const deleteCollectionFn = createServerFn({ method: "POST" })
   .validator(z.object({ revision, id: z.string(), reassignTo: z.string().optional() }))
   .handler(async ({ data: input }) => {
+    const { localStore } = await import("./studio-guard.server");
     const store = await localStore();
     return guarded(
       () => store.update(input.revision, (d) => deleteCollection(d, input.id, input.reassignTo)),

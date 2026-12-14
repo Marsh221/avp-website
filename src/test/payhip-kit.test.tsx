@@ -119,6 +119,7 @@ describe("saving kit images", () => {
 
   it("is dev-only and local-only", () => {
     const src = readFileSync("src/lib/brand/brand-api.ts", "utf8");
+    expect(src).toContain('await import("@/lib/content/studio-guard.server")');
     expect(src).toContain("await localStore()");
     expect(src).not.toMatch(/^import .*node:fs/m);
   });

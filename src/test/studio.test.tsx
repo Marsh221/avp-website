@@ -335,9 +335,28 @@ describe("studio dashboard (development only)", () => {
   });
 
   it("refuses to run studio server functions outside development", () => {
-    const src = readFileSync("src/lib/content/studio-api.ts", "utf8");
-    expect(src).toContain("if (!import.meta.env.DEV) throw new Error(");
-    expect(src).toMatch(/await import\("\.\/store\.server"\)/);
-    expect(src).not.toMatch(/^import .*store\.server/m);
+    const guard = readFileSync("src/lib/content/studio-guard.server.ts", "utf8");
+    expect(guard).toContain("if (!import.meta.env.DEV) throw new Error(");
+    expect(guard).toContain("isAllowedStudioRequest(getRequest())");
+  });
+
+  it("keeps server-only modules out of browser-imported server-function files", () => {
+    // These files are imported by studio UI code, so the browser bundle sees them.
+    // Server-only code may only be loaded inside createServerFn handlers, which
+    // TanStack strips from the client build.
+    for (const file of [
+      "src/lib/content/studio-api.ts",
+      "src/lib/products/products-api.ts",
+      "src/lib/brand/brand-api.ts",
+    ]) {
+      const src = readFileSync(file, "utf8");
+      expect(src, file).not.toMatch(/^import [^;]*(\.server|react-start\/server|node:)/m);
+      const handlers = src.match(/\.handler\(/g)?.length ?? 0;
+      const guards = src.match(/await import\("[^"]*guard\.server"\)/g)?.length ?? 0;
+      expect(guards, file).toBe(handlers);
+      expect(src, file).not.toMatch(
+        /^export (async )?function[^\n]*\n(?:(?!^\S)[\s\S])*?import\("[^"]*(server|node:)/m,
+      );
+    }
   });
 });

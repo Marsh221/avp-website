@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { localStore } from "@/lib/content/studio-api";
 import { ASSET_DIR, allowedAssetFiles } from "./payhip-kit";
 
 /**
@@ -28,6 +27,7 @@ export const saveBrandAssetFn = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data: input }) => {
+    const { localStore } = await import("@/lib/content/studio-guard.server");
     await localStore(); // throws outside development or for non-local requests
     try {
       const { readFile, mkdir } = await import("node:fs/promises");

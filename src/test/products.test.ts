@@ -456,9 +456,11 @@ describe("product code stays out of the public site", () => {
 
   it("runs product server functions only through the dev/local guard", () => {
     const src = readFileSync("src/lib/products/products-api.ts", "utf8");
-    expect(src).toContain("await localStore()");
-    expect(src).toMatch(/await import\("\.\/store\.server"\)/);
-    expect(src).not.toMatch(/^import .*store\.server/m);
+    expect(src).toMatch(/await import\("\.\/products-guard\.server"\)/);
+    expect(src).not.toMatch(/^import .*\.server/m);
+    expect(readFileSync("src/lib/products/products-guard.server.ts", "utf8")).toContain(
+      "await localStore()",
+    );
     expect(src).not.toMatch(/fetch\(|payhip\.com\/api/i);
   });
 

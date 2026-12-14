@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { ContentError } from "@/lib/content/mutations";
-import { localStore } from "@/lib/content/studio-api";
 import {
   deleteProduct,
   listingInputSchema,
@@ -19,18 +18,6 @@ import type { Product } from "./schema";
  * Nothing here talks to Payhip: Payhip has no official product API, so listing
  * is a manual step recorded by the owner.
  */
-
-type ProductStore = import("./store.server").ProductStore;
-let sharedProducts: ProductStore | undefined;
-
-async function stores() {
-  const content = await localStore(); // throws outside DEV or for non-local requests
-  if (!sharedProducts) {
-    const { createProductStore } = await import("./store.server");
-    sharedProducts = createProductStore();
-  }
-  return { content, products: sharedProducts };
-}
 
 export type ProductResult<T = object> =
   | ({ ok: true; message: string; revision: string; products: Product[] } & T)
@@ -58,7 +45,7 @@ async function guard<T extends object>(
 
 /** Loads products plus everything the editor needs (artworks, images, file sizes, packages). */
 export const fetchProducts = createServerFn({ method: "GET" }).handler(async () => {
-  const s = await stores();
+  const s = await (await import("./products-guard.server")).stores();
   const [{ products, revision }, content, images] = await Promise.all([
     s.products.read(),
     s.content.read(),
@@ -83,7 +70,7 @@ const revision = z.string().regex(/^[a-f0-9]{16}$/);
 export const saveProductFn = createServerFn({ method: "POST" })
   .validator(z.object({ revision, product: productInputSchema }))
   .handler(async ({ data: input }) => {
-    const s = await stores();
+    const s = await (await import("./products-guard.server")).stores();
     const { data: content } = await s.content.read();
     return guard(
       () =>
@@ -95,7 +82,7 @@ export const saveProductFn = createServerFn({ method: "POST" })
 export const deleteProductFn = createServerFn({ method: "POST" })
   .validator(z.object({ revision, id: z.string() }))
   .handler(async ({ data: input }) => {
-    const s = await stores();
+    const s = await (await import("./products-guard.server")).stores();
     const { data: content } = await s.content.read();
     return guard(
       () => s.products.update(input.revision, content, (p) => deleteProduct(p, content, input.id)),
@@ -106,7 +93,7 @@ export const deleteProductFn = createServerFn({ method: "POST" })
 export const markListedFn = createServerFn({ method: "POST" })
   .validator(listingInputSchema.extend({ revision }))
   .handler(async ({ data: { revision: rev, ...listing } }) => {
-    const s = await stores();
+    const s = await (await import("./products-guard.server")).stores();
     const { data: content } = await s.content.read();
     return guard(
       () => s.products.update(rev, content, (p) => markListed(p, content, listing)),
@@ -117,7 +104,7 @@ export const markListedFn = createServerFn({ method: "POST" })
 export const markUnlistedFn = createServerFn({ method: "POST" })
   .validator(z.object({ revision, id: z.string() }))
   .handler(async ({ data: input }) => {
-    const s = await stores();
+    const s = await (await import("./products-guard.server")).stores();
     const { data: content } = await s.content.read();
     return guard(
       () => s.products.update(input.revision, content, (p) => markUnlisted(p, content, input.id)),
@@ -129,7 +116,7 @@ export const markUnlistedFn = createServerFn({ method: "POST" })
 export const listProductFilesFn = createServerFn({ method: "POST" })
   .validator(z.object({ id: z.string() }))
   .handler(async ({ data: { id } }) => {
-    const s = await stores();
+    const s = await (await import("./products-guard.server")).stores();
     try {
       return {
         ok: true as const,
@@ -148,7 +135,7 @@ export const listProductFilesFn = createServerFn({ method: "POST" })
 export const buildPackageFn = createServerFn({ method: "POST" })
   .validator(z.object({ id: z.string() }))
   .handler(async ({ data: { id } }) => {
-    const s = await stores();
+    const s = await (await import("./products-guard.server")).stores();
     try {
       const { products } = await s.products.read();
       const product = products.find((p) => p.id === id);
