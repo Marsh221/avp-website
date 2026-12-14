@@ -162,7 +162,7 @@ describe("studio products", () => {
       const groups = within(form).getAllByRole("button", { name: "Select whole collection" });
       fireEvent.click(groups[3]!); // Cyberpunk
       fireEvent.click(within(form).getAllByRole("button", { name: "Select whole collection" })[4]!); // Surreal
-      fireEvent.click(within(form).getByRole("button", { name: "Add selected artwork images" }));
+      fireEvent.click(within(form).getByRole("button", { name: "Add selected artwork originals" }));
       fireEvent.click(within(form).getByRole("button", { name: "Use selected artworks" }));
       expect(within(form).getByLabelText("Preview")).toHaveTextContent("8 file(s) · 8 artwork(s)");
       expect(within(form).getByRole("option", { name: "Published on Payhip" })).toBeDisabled();
@@ -178,6 +178,8 @@ describe("studio products", () => {
         payhip: {},
       });
       expect(saved.files).toHaveLength(8);
+      expect(saved.files.every((f) => f.startsWith("originals/collections/"))).toBe(true);
+      expect(saved.previewImages.every((f) => f.startsWith("images/collections/"))).toBe(true);
       expect(saved.previewImages).toHaveLength(8);
     } finally {
       page.unmount();

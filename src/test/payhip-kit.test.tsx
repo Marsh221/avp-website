@@ -59,9 +59,10 @@ describe("Payhip kit content", () => {
     expect(products.every((p) => p.status === "review")).toBe(true);
   });
 
-  it("organises every real product into the five requested categories", () => {
+  it("organises every real product into the requested categories plus Desktop Wallpapers", () => {
     expect(shopCategories.map((c) => c.name)).toEqual([
       "Phone Wallpapers",
+      "Desktop Wallpapers",
       "Fantasy Art Packs",
       "Premium Collections",
       "Digital Bundles",

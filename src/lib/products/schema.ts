@@ -7,7 +7,8 @@ import type { ContentData } from "@/lib/content/schema";
  *
  * Downloadable files are referenced, never embedded, from exactly two roots:
  *  - "products/<product-id>/…"  → studio-files/products/<product-id>/… (private, git-ignored)
- *  - "images/…"                  → public/images/… (existing artwork library, read-only)
+ *  - "originals/…"               → studio-files/originals/… (full-resolution artwork, private, read-only)
+ *  - "images/…"                  → public/images/… (public previews, read-only)
  */
 
 export const PAYHIP_STORE_URL = "https://payhip.com/Artvisionarystore";
@@ -62,8 +63,8 @@ const downloadExt = new RegExp(`\\.(?:${DOWNLOAD_EXTENSIONS.join("|")})$`, "i");
 export const filePath = z
   .string()
   .max(300)
-  .refine((p) => /^(?:products\/[a-z0-9-]+\/|images\/)[^\\:?#*"<>|]+$/.test(p), {
-    message: "Files must be under products/<product-id>/ or images/",
+  .refine((p) => /^(?:products\/[a-z0-9-]+\/|originals\/|images\/)[^\\:?#*"<>|]+$/.test(p), {
+    message: "Files must be under products/<product-id>/, originals/ or images/",
   })
   .refine((p) => !p.split("/").some((s) => s === ".." || s === "." || s === ""), {
     message: "Path must not contain empty, . or .. segments",

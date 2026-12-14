@@ -1,4 +1,12 @@
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { QueryClient } from "@tanstack/react-query";
@@ -223,6 +231,10 @@ describe("studio → storefront file pipeline", () => {
     cpSync("public/images/collections", join(root, "public/images/collections"), {
       recursive: true,
     });
+    // Stand-in originals for the fixture (real originals are git-ignored and local-only).
+    cpSync("public/images/collections", join(root, "studio-files/originals/collections"), {
+      recursive: true,
+    });
   });
   afterEach(() => rmSync(root, { recursive: true, force: true }));
 
@@ -275,13 +287,23 @@ describe("studio → storefront file pipeline", () => {
       if (name === "README.txt") readme = data.toString("utf8");
       else
         expect(
-          Buffer.compare(data, readFileSync(join(root, "public", poster.files[names.length - 1]!))),
+          Buffer.compare(
+            data,
+            readFileSync(join(root, "studio-files", poster.files[names.length - 1]!)),
+          ),
         ).toBe(0);
       offset += 30 + nameLen + size;
     }
     expect(names.at(-1)).toBe("README.txt");
-    expect(readme).toContain("Up to 7.7 × 13.7 in (19.5 × 34.7 cm) at 300 DPI");
-    expect(readme).toContain("AVP2_Angels_Gods_Divine_Realms_01_2x.webp — 2304 × 4096 px");
+    // README reports the real pixel size of whatever files are packaged (stand-ins here).
+    const dims = imageSize(
+      new Uint8Array(readFileSync(join(root, "studio-files", poster.files[0]!))),
+    )!;
+    const print = printSize(dims.width, dims.height, 300);
+    expect(readme).toContain(`Up to ${print.inches} (${print.cm}) at 300 DPI`);
+    expect(readme).toContain(
+      `AVP2_Angels_Gods_Divine_Realms_01_2x.webp — ${dims.width} × ${dims.height} px`,
+    );
     expect(readme).toContain("Personal use only");
   });
 });
@@ -294,7 +316,14 @@ describe("image size reader", () => {
         64,
       ),
     );
-    expect(imageSize(webp)).toEqual({ width: 2304, height: 4096 });
+    expect(imageSize(webp)).toEqual({ width: 864, height: 1536 }); // public preview
+    const original = "studio-files/originals/collections/dark-fantasy/AVP2_Dark_Fantasy_01_2x.webp";
+    if (existsSync(original)) {
+      expect(imageSize(new Uint8Array(readFileSync(original).subarray(0, 64)))).toEqual({
+        width: 2304,
+        height: 4096,
+      });
+    }
     const png = new Uint8Array(
       readFileSync("public/images/Crimson Moon Over the Mountain Temple.png").subarray(0, 64),
     );

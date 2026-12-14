@@ -1,4 +1,5 @@
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -91,14 +92,26 @@ describe("seeded AVP products", () => {
     }
   });
 
-  it("reference only files that exist and keep artwork paths unchanged", () => {
+  it("sell full-resolution originals or private files, and show only public previews", () => {
+    const local = existsSync("studio-files"); // git-ignored; absent in CI
     for (const p of seed()) {
-      for (const f of [...p.files, ...p.previewImages, p.coverImage].filter(Boolean) as string[]) {
-        expect(() => readFileSync(`public/${f}`)).not.toThrow();
-        expect(
-          content.artworks.some((a) => a.image === f) ||
-            content.collections.some((c) => c.coverImage === f),
-        ).toBe(true);
+      for (const img of [...p.previewImages, p.coverImage].filter(Boolean) as string[]) {
+        expect(img.startsWith("images/"), img).toBe(true);
+        expect(existsSync(`public/${img}`), img).toBe(true);
+      }
+      for (const f of p.files) {
+        expect(f.startsWith("originals/collections/") || f.startsWith(`products/${p.id}/`), f).toBe(
+          true,
+        );
+        if (f.startsWith("originals/")) {
+          // Every original has a public preview at the same artwork path.
+          const preview = `images/${f.slice("originals/".length)}`;
+          expect(
+            content.artworks.some((a) => a.image === preview),
+            f,
+          ).toBe(true);
+        }
+        if (local) expect(existsSync(`studio-files/${f}`), f).toBe(true);
       }
     }
   });
@@ -341,8 +354,16 @@ describe("product store (temporary copy)", () => {
       join(root, "public/images/collections/dark-fantasy"),
       { recursive: true },
     );
+    // Stand-in originals for the fixture (real originals are git-ignored and local-only).
+    cpSync(
+      "public/images/collections/dark-fantasy",
+      join(root, "studio-files/originals/collections/dark-fantasy"),
+      { recursive: true },
+    );
     writeFileSync(join(root, "secret.png"), "top secret");
   });
+  const source = (f: string) =>
+    join(root, f.startsWith("originals/") ? "studio-files" : "public", f);
   afterEach(() => rmSync(root, { recursive: true, force: true }));
 
   it("reports file name, format and size, and lists private files", async () => {
@@ -379,7 +400,7 @@ describe("product store (temporary copy)", () => {
   it("builds an uncompressed ZIP whose files are byte-identical to the originals", async () => {
     const store = createProductStore(root);
     const product = seed().find((p) => p.id === "dark-fantasy-phone-wallpapers")!;
-    const before = product.files.map((f) => readFileSync(join(root, "public", f)));
+    const before = product.files.map((f) => readFileSync(source(f)));
     const built = await store.buildPackage(product);
     expect(built).toMatchObject({
       path: "studio-files/packages/dark-fantasy-phone-wallpapers.zip",
@@ -403,7 +424,7 @@ describe("product store (temporary copy)", () => {
     expect(names).toEqual(product.files.map((f) => f.split("/").at(-1)));
     // Originals untouched.
     product.files.forEach((f, i) =>
-      expect(Buffer.compare(readFileSync(join(root, "public", f)), before[i]!)).toBe(0),
+      expect(Buffer.compare(readFileSync(source(f)), before[i]!)).toBe(0),
     );
   });
 

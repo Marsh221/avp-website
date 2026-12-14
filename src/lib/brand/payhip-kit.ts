@@ -93,7 +93,7 @@ export const homepageSections: KitSection[] = [
     order: 5,
     section: "Collection list (or featured collections)",
     heading: "Explore the worlds",
-    body: "Phone Wallpapers · Fantasy Art Packs · Premium Collections · Digital Bundles · Printable Posters",
+    body: "Phone Wallpapers · Desktop Wallpapers · Fantasy Art Packs · Premium Collections · Digital Bundles · Printable Posters",
     notes: "Lets customers browse by category.",
   },
   {
@@ -126,6 +126,19 @@ export const shopCategories: { name: string; description: string; productIds: st
       "cyberpunk-future-worlds-phone-wallpapers",
       "nature-elemental-worlds-phone-wallpapers",
       "surreal-experimental-phone-wallpapers",
+    ],
+  },
+  {
+    name: "Desktop Wallpapers",
+    description:
+      "4K (3840 × 2160) desktop wallpapers: each complete AVP artwork framed on a cinematic backdrop.",
+    productIds: [
+      "dark-fantasy-desktop-wallpaper-pack",
+      "fantasy-and-mythology-desktop-wallpaper-pack",
+      "angels-gods-and-divine-realms-desktop-wallpaper-pack",
+      "cyberpunk-and-future-worlds-desktop-wallpaper-pack",
+      "nature-and-elemental-worlds-desktop-wallpaper-pack",
+      "surreal-and-experimental-desktop-wallpaper-pack",
     ],
   },
   {
@@ -223,7 +236,7 @@ export const storeBuilderSteps: { title: string; steps: string[] }[] = [
   {
     title: "2. Create the five collections",
     steps: [
-      "Open Products → Collections and create: Phone Wallpapers, Fantasy Art Packs, Premium Collections, Digital Bundles, Printable Posters.",
+      "Open Products → Collections and create: Phone Wallpapers, Desktop Wallpapers, Fantasy Art Packs, Premium Collections, Digital Bundles, Printable Posters.",
       "Paste each collection description from the kit. Add products to each collection once they are listed (a product can be in several collections).",
     ],
   },

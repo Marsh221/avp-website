@@ -49,6 +49,9 @@ import {
   type ProductsSnapshot,
 } from "./products-data";
 
+/** Full-resolution original for a public preview path (images/… → originals/…). */
+const originalOf = (image: string) => `originals/${image.replace(/^images\//, "")}`;
+
 type Mode = { kind: "view" } | { kind: "add" } | { kind: "edit"; id: string };
 
 export function StudioProducts() {
@@ -304,7 +307,13 @@ function ProductDetail({
                     <td>{f.format}</td>
                     <td>{"width" in f && f.width ? `${f.width} × ${f.height}` : "—"}</td>
                     <td>{f.exists ? formatBytes(f.size) : "Missing"}</td>
-                    <td>{f.private ? "Private" : "Library"}</td>
+                    <td>
+                      {f.path.startsWith("originals/")
+                        ? "Original"
+                        : f.private
+                          ? "Private"
+                          : "Preview"}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -1059,10 +1068,12 @@ function ProductForm({
             className="studio-button"
             disabled={selectedArtworks.length === 0}
             onClick={() =>
-              set("files", [...new Set([...form.files, ...selectedArtworks.map((a) => a.image)])])
+              set("files", [
+                ...new Set([...form.files, ...selectedArtworks.map((a) => originalOf(a.image))]),
+              ])
             }
           >
-            Add selected artwork images
+            Add selected artwork originals
           </button>
         </div>
         {product ? (

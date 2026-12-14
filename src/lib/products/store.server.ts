@@ -67,9 +67,14 @@ export function createProductStore(root = process.cwd()) {
 
   /** Maps a stored reference to an absolute path inside its approved root, or throws. */
   async function resolveRef(ref: string, { mustExist = true } = {}) {
-    const isPrivate = ref.startsWith("products/");
+    const isOriginal = ref.startsWith("originals/");
+    const isPrivate = ref.startsWith("products/") || isOriginal;
     const base = isPrivate ? studioFiles : publicRoot;
-    const rootDir = isPrivate ? privateRoot : path.join(publicRoot, "images");
+    const rootDir = isOriginal
+      ? path.join(studioFiles, "originals")
+      : isPrivate
+        ? privateRoot
+        : path.join(publicRoot, "images");
     if (!isPrivate && !ref.startsWith("images/"))
       throw new ContentError(`Unsupported file location: ${ref}`);
     const full = path.resolve(base, ref);
