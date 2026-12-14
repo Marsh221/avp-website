@@ -1,5 +1,13 @@
 import { Link, Outlet } from "@tanstack/react-router";
-import { Images, LayoutDashboard, Library, Package, Settings2, ArrowUpRight } from "lucide-react";
+import {
+  Images,
+  LayoutDashboard,
+  Library,
+  Package,
+  Palette,
+  Settings2,
+  ArrowUpRight,
+} from "lucide-react";
 import { Toaster } from "sonner";
 import "./studio.css";
 
@@ -8,6 +16,7 @@ const nav = [
   { to: "/studio/collections", label: "Collections", icon: Library, exact: false },
   { to: "/studio/artworks", label: "Artworks", icon: Images, exact: false },
   { to: "/studio/products", label: "Products", icon: Package, exact: false },
+  { to: "/studio/brand", label: "Payhip kit", icon: Palette, exact: false },
   { to: "/studio/settings", label: "Settings", icon: Settings2, exact: false },
 ] as const;
 

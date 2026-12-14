@@ -1052,3 +1052,88 @@ textarea.studio-input {
     max-width: 160px;
   }
 }
+
+/* ---- Phase 6: Payhip kit ---- */
+.studio-kit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+.studio-kit-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--s-line);
+  border-radius: 8px;
+  background: var(--s-bg);
+}
+.studio-kit-card.is-wide {
+  grid-column: 1 / -1;
+}
+.studio-kit-card canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: #050708;
+}
+.studio-kit-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+.studio-copy-block {
+  padding: 14px 0;
+  border-top: 1px solid var(--s-line);
+}
+.studio-copy-block p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.studio-copy-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.studio-copy-head svg {
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+}
+.studio-kit-sections {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.studio-kit-sections li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--s-line);
+  border-radius: 8px;
+}
+.studio-kit-sections p {
+  margin: 0;
+  font-size: 14px;
+}
+.studio-kit-sections .studio-link-button {
+  align-self: flex-start;
+}
+.studio-kit-palette {
+  margin-bottom: 8px;
+}
+.studio-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--s-line);
+  vertical-align: -2px;
+}

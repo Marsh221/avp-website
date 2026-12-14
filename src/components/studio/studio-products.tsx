@@ -37,6 +37,7 @@ import {
   productTypes,
   type Product,
 } from "@/lib/products/schema";
+import { printSize } from "@/lib/products/image-size";
 import { imageUrlFor, pad } from "./studio-data";
 import { Field, FormBanner, ImagePathField, StudioGate, type FieldErrors } from "./studio-form";
 import { StudioHeader } from "./studio-layout";
@@ -291,6 +292,7 @@ function ProductDetail({
                 <tr>
                   <th>File</th>
                   <th>Format</th>
+                  <th>Pixels</th>
                   <th>Size</th>
                   <th>Source</th>
                 </tr>
@@ -300,6 +302,7 @@ function ProductDetail({
                   <tr key={f.path} className={f.exists ? undefined : "is-missing"}>
                     <td className="studio-break">{f.name}</td>
                     <td>{f.format}</td>
+                    <td>{"width" in f && f.width ? `${f.width} × ${f.height}` : "—"}</td>
                     <td>{f.exists ? formatBytes(f.size) : "Missing"}</td>
                     <td>{f.private ? "Private" : "Library"}</td>
                   </tr>
@@ -313,6 +316,7 @@ function ProductDetail({
             in Edit.
           </p>
         )}
+        {product.type === "printable-poster" && <PrintGuide files={files} />}
         <div className="studio-actions">
           <button
             type="button"
@@ -374,6 +378,28 @@ function ProductDetail({
         </div>
       )}
     </aside>
+  );
+}
+
+function PrintGuide({ files }: { files: { name: string; width?: number; height?: number }[] }) {
+  const images = files.filter(
+    (f): f is { name: string; width: number; height: number } => !!f.width && !!f.height,
+  );
+  if (images.length === 0) {
+    return (
+      <p className="studio-muted">
+        Print guide: add print files (PNG, JPG, TIFF or PDF) to see the largest print sizes.
+      </p>
+    );
+  }
+  const smallest = images.reduce((a, b) => (a.width * a.height <= b.width * b.height ? a : b));
+  const at300 = printSize(smallest.width, smallest.height, 300);
+  const at200 = printSize(smallest.width, smallest.height, 200);
+  return (
+    <p className="studio-muted" aria-label="Print guide">
+      Print guide (smallest file, {smallest.width} × {smallest.height} px): up to {at300.inches} (
+      {at300.cm}) at 300 DPI, or {at200.inches} ({at200.cm}) at 200 DPI.
+    </p>
   );
 }
 

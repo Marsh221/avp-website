@@ -63,14 +63,23 @@ function fieldError(fn: () => unknown, field: string) {
 }
 
 describe("seeded AVP products", () => {
-  it("are valid drafts that reference real artworks and are not marked as listed", () => {
+  it("are ready to publish with approved prices, reference real artworks and are not marked as listed", () => {
     const products = seed();
     expect(productIntegrityIssues(products, content)).toEqual([]);
     expect(products.length).toBeGreaterThanOrEqual(9);
     for (const p of products) {
-      expect(p.status).toBe("draft");
+      // Ready to publish, but never "published" without a real recorded Payhip listing.
+      expect(p.status).toBe("review");
       expect(p.payhip).toEqual({});
     }
+    const prices = Object.fromEntries(products.map((p) => [p.id, p.price]));
+    expect(prices).toMatchObject({
+      "dark-fantasy-phone-wallpapers": 4,
+      "surreal-experimental-phone-wallpapers": 4,
+      "fantasy-realms-art-pack": 12,
+      "avp-2-complete-phone-wallpaper-bundle": 19,
+    });
+    expect(prices["divine-realms-printable-posters"]).toBeUndefined(); // awaiting price approval
     const types = new Set(products.map((p) => p.type));
     for (const t of [
       "phone-wallpaper",
@@ -249,7 +258,7 @@ describe("Payhip listing workflow", () => {
       productKey: "AbC12",
       listedAt: NOW,
     });
-    expect(record.status).toBe("draft");
+    expect(record.status).toBe("review"); // recording a listing never changes status by itself
   });
 
   it("refuses non-Payhip links, http links and the storefront URL", () => {
@@ -307,7 +316,7 @@ describe("Payhip listing workflow", () => {
     const todo = listingChecklist(poster)
       .filter((c) => !c.ok)
       .map((c) => c.label);
-    expect(todo).toEqual(["Price set", "Downloadable files"]);
+    expect(todo).toEqual(["Price set"]); // poster price awaits approval
     const missing = listingChecklist(pack, { [pack.files[0]!]: { exists: false } });
     expect(missing.find((c) => c.label === "Downloadable files")?.ok).toBe(false);
 
@@ -440,7 +449,7 @@ describe("product code stays out of the public site", () => {
       });
     const offenders = walk("src")
       .filter((f) => /\.(ts|tsx)$/.test(f))
-      .filter((f) => !/^src\/(lib\/products|components\/studio|test)\//.test(f))
+      .filter((f) => !/^src\/(lib\/products|lib\/brand|components\/studio|test)\//.test(f))
       .filter((f) => /@\/lib\/products|content\/products\.json/.test(readFileSync(f, "utf8")));
     expect(offenders).toEqual([]);
   });

@@ -6,10 +6,22 @@
     "description": "Four original Dark Fantasy artworks from Art Visionary Pixel, delivered as high-resolution 2304 × 4096 px (9:16) images sized for modern phone lock and home screens. Ancient kingdoms, fallen rulers and shadowed realms shaped by myth and mystery. Each piece is an original AVP 2.0 artwork composed for vertical displays.",
     "price": 4,
     "category": "Phone Wallpapers",
-    "tags": ["dark fantasy", "gothic", "fantasy art", "phone wallpaper"],
-    "status": "draft",
-    "artworkIds": ["dark-fantasy-01", "dark-fantasy-02", "dark-fantasy-03", "dark-fantasy-04"],
-    "collectionIds": ["dark-fantasy"],
+    "tags": [
+      "dark fantasy",
+      "gothic",
+      "fantasy art",
+      "phone wallpaper"
+    ],
+    "status": "review",
+    "artworkIds": [
+      "dark-fantasy-01",
+      "dark-fantasy-02",
+      "dark-fantasy-03",
+      "dark-fantasy-04"
+    ],
+    "collectionIds": [
+      "dark-fantasy"
+    ],
     "coverImage": "images/collections/dark-fantasy/AVP2_Dark_Fantasy_01_2x.webp",
     "previewImages": [
       "images/collections/dark-fantasy/AVP2_Dark_Fantasy_01_2x.webp",
@@ -24,7 +36,7 @@
       "images/collections/dark-fantasy/AVP2_Dark_Fantasy_04_2x.webp"
     ],
     "payhip": {},
-    "updatedAt": "2026-12-14T15:53:09.459Z"
+    "updatedAt": "2026-12-14T16:07:31.491Z"
   },
   {
     "id": "fantasy-mythology-phone-wallpapers",
@@ -33,15 +45,22 @@
     "description": "Four original Fantasy & Mythology artworks from Art Visionary Pixel, delivered as high-resolution 2304 × 4096 px (9:16) images sized for modern phone lock and home screens. Gods, legendary creatures and timeless myths brought into vivid new worlds. Each piece is an original AVP 2.0 artwork composed for vertical displays.",
     "price": 4,
     "category": "Phone Wallpapers",
-    "tags": ["mythology", "dragon", "goddess", "phone wallpaper"],
-    "status": "draft",
+    "tags": [
+      "mythology",
+      "dragon",
+      "goddess",
+      "phone wallpaper"
+    ],
+    "status": "review",
     "artworkIds": [
       "fantasy-mythology-01",
       "fantasy-mythology-02",
       "fantasy-mythology-03",
       "fantasy-mythology-04"
     ],
-    "collectionIds": ["fantasy-mythology"],
+    "collectionIds": [
+      "fantasy-mythology"
+    ],
     "coverImage": "images/collections/fantasy-mythology/AVP2_Fantasy_Mythology_01_2x.webp",
     "previewImages": [
       "images/collections/fantasy-mythology/AVP2_Fantasy_Mythology_01_2x.webp",
@@ -56,7 +75,7 @@
       "images/collections/fantasy-mythology/AVP2_Fantasy_Mythology_04_2x.webp"
     ],
     "payhip": {},
-    "updatedAt": "2026-12-14T15:53:09.459Z"
+    "updatedAt": "2026-12-14T16:07:31.494Z"
   },
   {
     "id": "divine-realms-phone-wallpapers",
@@ -65,10 +84,22 @@
     "description": "Four original Angels, Gods & Divine Realms artworks from Art Visionary Pixel, delivered as high-resolution 2304 × 4096 px (9:16) images sized for modern phone lock and home screens. Radiant celestial beings, sacred architecture and golden visions of the divine. Each piece is an original AVP 2.0 artwork composed for vertical displays.",
     "price": 4,
     "category": "Phone Wallpapers",
-    "tags": ["angels", "celestial", "divine art", "phone wallpaper"],
-    "status": "draft",
-    "artworkIds": ["divine-realms-01", "divine-realms-02", "divine-realms-03", "divine-realms-04"],
-    "collectionIds": ["divine-realms"],
+    "tags": [
+      "angels",
+      "celestial",
+      "divine art",
+      "phone wallpaper"
+    ],
+    "status": "review",
+    "artworkIds": [
+      "divine-realms-01",
+      "divine-realms-02",
+      "divine-realms-03",
+      "divine-realms-04"
+    ],
+    "collectionIds": [
+      "divine-realms"
+    ],
     "coverImage": "images/collections/divine-realms/AVP2_Angels_Gods_Divine_Realms_01_2x.webp",
     "previewImages": [
       "images/collections/divine-realms/AVP2_Angels_Gods_Divine_Realms_01_2x.webp",
@@ -83,7 +114,7 @@
       "images/collections/divine-realms/AVP2_Angels_Gods_Divine_Realms_04_2x.webp"
     ],
     "payhip": {},
-    "updatedAt": "2026-12-14T15:53:09.459Z"
+    "updatedAt": "2026-12-14T16:07:31.499Z"
   },
   {
     "id": "cyberpunk-future-worlds-phone-wallpapers",
@@ -92,15 +123,22 @@
     "description": "Four original Cyberpunk & Future Worlds artworks from Art Visionary Pixel, delivered as high-resolution 2304 × 4096 px (9:16) images sized for modern phone lock and home screens. Neon cities, evolving technology and imagined futures at the edge of humanity. Each piece is an original AVP 2.0 artwork composed for vertical displays.",
     "price": 4,
     "category": "Phone Wallpapers",
-    "tags": ["cyberpunk", "neon", "sci-fi", "phone wallpaper"],
-    "status": "draft",
+    "tags": [
+      "cyberpunk",
+      "neon",
+      "sci-fi",
+      "phone wallpaper"
+    ],
+    "status": "review",
     "artworkIds": [
       "cyberpunk-future-worlds-01",
       "cyberpunk-future-worlds-02",
       "cyberpunk-future-worlds-03",
       "cyberpunk-future-worlds-04"
     ],
-    "collectionIds": ["cyberpunk-future-worlds"],
+    "collectionIds": [
+      "cyberpunk-future-worlds"
+    ],
     "coverImage": "images/collections/cyberpunk-future-worlds/AVP2_Cyberpunk_Future_Worlds_01_2x.webp",
     "previewImages": [
       "images/collections/cyberpunk-future-worlds/AVP2_Cyberpunk_Future_Worlds_01_2x.webp",
@@ -115,7 +153,7 @@
       "images/collections/cyberpunk-future-worlds/AVP2_Cyberpunk_Future_Worlds_04_2x.webp"
     ],
     "payhip": {},
-    "updatedAt": "2026-12-14T15:53:09.459Z"
+    "updatedAt": "2026-12-14T16:07:31.502Z"
   },
   {
     "id": "nature-elemental-worlds-phone-wallpapers",
@@ -124,15 +162,22 @@
     "description": "Four original Nature & Elemental Worlds artworks from Art Visionary Pixel, delivered as high-resolution 2304 × 4096 px (9:16) images sized for modern phone lock and home screens. Elemental landscapes where forest, ice, fire and ocean become living worlds. Each piece is an original AVP 2.0 artwork composed for vertical displays.",
     "price": 4,
     "category": "Phone Wallpapers",
-    "tags": ["nature", "elemental", "landscape", "phone wallpaper"],
-    "status": "draft",
+    "tags": [
+      "nature",
+      "elemental",
+      "landscape",
+      "phone wallpaper"
+    ],
+    "status": "review",
     "artworkIds": [
       "nature-elemental-worlds-01",
       "nature-elemental-worlds-02",
       "nature-elemental-worlds-03",
       "nature-elemental-worlds-04"
     ],
-    "collectionIds": ["nature-elemental-worlds"],
+    "collectionIds": [
+      "nature-elemental-worlds"
+    ],
     "coverImage": "images/collections/nature-elemental-worlds/AVP2_Nature_Elemental_Worlds_01_2x.webp",
     "previewImages": [
       "images/collections/nature-elemental-worlds/AVP2_Nature_Elemental_Worlds_01_2x.webp",
@@ -147,7 +192,7 @@
       "images/collections/nature-elemental-worlds/AVP2_Nature_Elemental_Worlds_04_2x.webp"
     ],
     "payhip": {},
-    "updatedAt": "2026-12-14T15:53:09.459Z"
+    "updatedAt": "2026-12-14T16:07:31.503Z"
   },
   {
     "id": "surreal-experimental-phone-wallpapers",
@@ -156,15 +201,22 @@
     "description": "Four original Surreal & Experimental artworks from Art Visionary Pixel, delivered as high-resolution 2304 × 4096 px (9:16) images sized for modern phone lock and home screens. Dream logic, altered perspectives and experimental visions beyond the ordinary. Each piece is an original AVP 2.0 artwork composed for vertical displays.",
     "price": 4,
     "category": "Phone Wallpapers",
-    "tags": ["surreal", "dreamlike", "abstract", "phone wallpaper"],
-    "status": "draft",
+    "tags": [
+      "surreal",
+      "dreamlike",
+      "abstract",
+      "phone wallpaper"
+    ],
+    "status": "review",
     "artworkIds": [
       "surreal-experimental-01",
       "surreal-experimental-02",
       "surreal-experimental-03",
       "surreal-experimental-04"
     ],
-    "collectionIds": ["surreal-experimental"],
+    "collectionIds": [
+      "surreal-experimental"
+    ],
     "coverImage": "images/collections/surreal-experimental/AVP2_Surreal_Experimental_01_2x.webp",
     "previewImages": [
       "images/collections/surreal-experimental/AVP2_Surreal_Experimental_01_2x.webp",
@@ -179,7 +231,7 @@
       "images/collections/surreal-experimental/AVP2_Surreal_Experimental_04_2x.webp"
     ],
     "payhip": {},
-    "updatedAt": "2026-12-14T15:53:09.459Z"
+    "updatedAt": "2026-12-14T16:07:31.505Z"
   },
   {
     "id": "fantasy-realms-art-pack",
@@ -188,8 +240,14 @@
     "description": "Twelve original artworks spanning three AVP fantasy collections: Dark Fantasy, Fantasy & Mythology, and Angels, Gods & Divine Realms. Fallen kingdoms, legendary creatures and radiant celestial worlds, each delivered as a high-resolution 2304 × 4096 px (9:16) image. A themed pack for collectors of cinematic fantasy art.",
     "price": 12,
     "category": "Art Packs",
-    "tags": ["fantasy art", "mythology", "angels", "art pack", "digital art"],
-    "status": "draft",
+    "tags": [
+      "fantasy art",
+      "mythology",
+      "angels",
+      "art pack",
+      "digital art"
+    ],
+    "status": "review",
     "artworkIds": [
       "dark-fantasy-01",
       "dark-fantasy-02",
@@ -204,7 +262,11 @@
       "divine-realms-03",
       "divine-realms-04"
     ],
-    "collectionIds": ["dark-fantasy", "fantasy-mythology", "divine-realms"],
+    "collectionIds": [
+      "dark-fantasy",
+      "fantasy-mythology",
+      "divine-realms"
+    ],
     "coverImage": "images/collections/fantasy-mythology/AVP2_Fantasy_Mythology_01_2x.webp",
     "previewImages": [
       "images/collections/dark-fantasy/AVP2_Dark_Fantasy_01_2x.webp",
@@ -226,7 +288,7 @@
       "images/collections/divine-realms/AVP2_Angels_Gods_Divine_Realms_04_2x.webp"
     ],
     "payhip": {},
-    "updatedAt": "2026-12-14T15:53:09.459Z"
+    "updatedAt": "2026-12-14T16:07:31.484Z"
   },
   {
     "id": "avp-2-complete-phone-wallpaper-bundle",
@@ -235,8 +297,14 @@
     "description": "The complete AVP 2.0 library: all 24 original artworks from six collections, from dark fantasy and mythology to cyberpunk cities, elemental landscapes and surreal dreamscapes. Every image is delivered at 2304 × 4096 px (9:16) for phone lock and home screens. The best-value way to own the full collection.",
     "price": 19,
     "category": "Bundles",
-    "tags": ["wallpaper bundle", "phone wallpaper", "fantasy art", "cyberpunk", "digital art"],
-    "status": "draft",
+    "tags": [
+      "wallpaper bundle",
+      "phone wallpaper",
+      "fantasy art",
+      "cyberpunk",
+      "digital art"
+    ],
+    "status": "review",
     "artworkIds": [
       "dark-fantasy-01",
       "dark-fantasy-02",
@@ -307,18 +375,30 @@
       "images/collections/surreal-experimental/AVP2_Surreal_Experimental_04_2x.webp"
     ],
     "payhip": {},
-    "updatedAt": "2026-12-14T15:53:09.459Z"
+    "updatedAt": "2026-12-14T16:07:31.490Z"
   },
   {
     "id": "divine-realms-printable-posters",
     "title": "Divine Realms — Printable Poster Collection",
     "type": "printable-poster",
-    "description": "Four celestial artworks from the Angels, Gods & Divine Realms collection, prepared as printable posters for framing at home: golden angels, sacred gateways and radiant divine architecture.",
+    "description": "Four celestial artworks from the Angels, Gods & Divine Realms collection, ready to print and frame at home: golden angels, sacred gateways and radiant divine architecture. Each high-resolution 2304 × 4096 px file prints beautifully up to 7.7 × 13.7 in (19.5 × 34.7 cm) at 300 DPI, or up to 11.5 × 20.5 in (29.3 × 52 cm) at 200 DPI. A print guide is included with the download.",
     "category": "Printable Posters",
-    "tags": ["printable poster", "wall art", "angels", "celestial"],
-    "status": "draft",
-    "artworkIds": ["divine-realms-01", "divine-realms-02", "divine-realms-03", "divine-realms-04"],
-    "collectionIds": ["divine-realms"],
+    "tags": [
+      "printable poster",
+      "wall art",
+      "angels",
+      "celestial"
+    ],
+    "status": "review",
+    "artworkIds": [
+      "divine-realms-01",
+      "divine-realms-02",
+      "divine-realms-03",
+      "divine-realms-04"
+    ],
+    "collectionIds": [
+      "divine-realms"
+    ],
     "coverImage": "images/collections/divine-realms/AVP2_Angels_Gods_Divine_Realms_01_2x.webp",
     "previewImages": [
       "images/collections/divine-realms/AVP2_Angels_Gods_Divine_Realms_01_2x.webp",
@@ -326,8 +406,13 @@
       "images/collections/divine-realms/AVP2_Angels_Gods_Divine_Realms_03_2x.webp",
       "images/collections/divine-realms/AVP2_Angels_Gods_Divine_Realms_04_2x.webp"
     ],
-    "files": [],
+    "files": [
+      "images/collections/divine-realms/AVP2_Angels_Gods_Divine_Realms_01_2x.webp",
+      "images/collections/divine-realms/AVP2_Angels_Gods_Divine_Realms_02_2x.webp",
+      "images/collections/divine-realms/AVP2_Angels_Gods_Divine_Realms_03_2x.webp",
+      "images/collections/divine-realms/AVP2_Angels_Gods_Divine_Realms_04_2x.webp"
+    ],
     "payhip": {},
-    "updatedAt": "2026-12-14T15:53:09.459Z"
+    "updatedAt": "2026-12-14T16:14:00.088Z"
   }
 ]

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, readdir, readFile, realpath, stat } from "node:fs/promises";
+import { mkdir, open, readdir, readFile, realpath, stat } from "node:fs/promises";
 import path from "node:path";
 import { writeFileAtomic } from "@/lib/fs-atomic.server";
 import { ContentError } from "@/lib/content/mutations";
@@ -10,6 +10,9 @@ import {
   productsSchema,
   type Product,
 } from "./schema";
+import { imageSize } from "./image-size";
+import { packageReadme } from "./readme";
+import { toStorefront } from "./storefront";
 import { createStoredZip } from "./zip.server";
 
 /**
@@ -30,12 +33,17 @@ export type FileInfo = {
   size: number;
   exists: boolean;
   private: boolean;
+  /** Pixel dimensions for images (read from the header only). */
+  width?: number;
+  height?: number;
 };
 
 export type ProductStore = ReturnType<typeof createProductStore>;
 
 export function createProductStore(root = process.cwd()) {
   const productsFile = path.join(root, "src", "content", "products.json");
+  // Public, customer-safe feed derived from products (only live Payhip listings).
+  const storefrontFile = path.join(root, "src", "content", "storefront.json");
   const studioFiles = path.join(root, "studio-files");
   const privateRoot = path.join(studioFiles, "products");
   const packagesRoot = path.join(studioFiles, "packages");
@@ -91,7 +99,19 @@ export function createProductStore(root = process.cwd()) {
   async function info(ref: string): Promise<FileInfo> {
     const { full, isPrivate, exists } = await resolveRef(ref, { mustExist: false });
     const size = exists ? (await stat(full)).size : 0;
+    let dims: { width: number; height: number } | undefined;
+    if (exists && /\.(webp|png|jpe?g)$/i.test(ref)) {
+      const handle = await open(full, "r");
+      try {
+        const head = new Uint8Array(65536);
+        const { bytesRead } = await handle.read(head, 0, head.length, 0);
+        dims = imageSize(head.subarray(0, bytesRead));
+      } finally {
+        await handle.close();
+      }
+    }
     return {
+      ...(dims ?? {}),
       path: ref,
       name: path.basename(ref),
       format: path.extname(ref).slice(1).toUpperCase(),
@@ -133,12 +153,20 @@ export function createProductStore(root = process.cwd()) {
       }
       const text = JSON.stringify(products, null, 2) + "\n";
       await mkdir(path.dirname(productsFile), { recursive: true });
+      await writeStorefront(products, content);
       await writeFileAtomic(productsFile, text);
       return { ...result, products, revision: revisionOf(text) };
     };
     const job = queue.then(run, run);
     queue = job.catch(() => undefined);
     return job;
+  }
+
+  /** Regenerates storefront.json only when the generated JSON differs. */
+  async function writeStorefront(products: Product[], content: ContentData) {
+    const next = JSON.stringify(toStorefront(products, content), null, 2) + "\n";
+    const current = await readFile(storefrontFile, "utf8").catch(() => "");
+    if (current !== next) await writeFileAtomic(storefrontFile, next);
   }
 
   /** Files currently in a product's private folder (created on first use). */
@@ -184,6 +212,12 @@ export function createProductStore(root = process.cwd()) {
       used.add(name.toLowerCase());
       entries.push({ name, data: new Uint8Array(await readFile(full)) });
     }
+    const readme = packageReadme(
+      product,
+      entries.map((e) => ({ name: e.name, ...(imageSize(e.data) ?? {}) })),
+    );
+    if (!used.has("readme.txt"))
+      entries.push({ name: "README.txt", data: new TextEncoder().encode(readme) });
     const zip = createStoredZip(entries);
     await mkdir(packagesRoot, { recursive: true });
     const file = path.join(packagesRoot, `${product.id}.zip`);
@@ -191,7 +225,7 @@ export function createProductStore(root = process.cwd()) {
     return {
       path: path.relative(root, file).split(path.sep).join("/"),
       size: zip.length,
-      count: entries.length,
+      count: entries.length - (used.has("readme.txt") ? 0 : 1),
     };
   }
 
@@ -215,6 +249,7 @@ export function createProductStore(root = process.cwd()) {
     listPrivateFiles,
     buildPackage,
     packageInfo,
-    paths: { productsFile, privateRoot },
+    paths: { productsFile, storefrontFile, privateRoot },
+    writeStorefront,
   };
 }

@@ -32,7 +32,7 @@ export type ProductTypeId = (typeof productTypes)[number]["id"];
 
 export const productStatuses = [
   { id: "draft", label: "Draft" },
-  { id: "review", label: "Ready for review" },
+  { id: "review", label: "Ready to publish" },
   { id: "published", label: "Published on Payhip" },
 ] as const;
 export const productStatus = z.enum(["draft", "review", "published"]);

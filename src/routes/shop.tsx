@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageIntro } from "@/components/art-gallery";
 import { ShopButton } from "@/components/site-shell";
+import { StorefrontGrid } from "@/components/storefront";
 import { PAYHIP_STORE_URL, pageHead } from "@/lib/art-content";
+import { storefrontProducts } from "@/lib/storefront-content";
 
 export const Route = createFileRoute("/shop")({
   head: () =>
@@ -30,6 +32,24 @@ function Shop() {
           Browse the collections
         </Link>
       </div>
+      {storefrontProducts.length > 0 && (
+        <section className="shop-catalogue" aria-labelledby="shop-catalogue-title">
+          <div className="section-top">
+            <div>
+              <div className="eyebrow">Available now</div>
+              <h2 id="shop-catalogue-title">Digital editions</h2>
+            </div>
+            <span className="art-meta">
+              {String(storefrontProducts.length).padStart(2, "0")} PRODUCTS ON PAYHIP
+            </span>
+          </div>
+          <StorefrontGrid products={storefrontProducts} />
+          <p className="shop-note">
+            Checkout, payment and your download are handled securely by Payhip. Each button opens
+            that product’s page on Payhip in a new tab.
+          </p>
+        </section>
+      )}
     </main>
   );
 }

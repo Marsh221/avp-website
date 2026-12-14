@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <title>Art Visionary Pixel profile emblem</title>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#134848" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#0b2e2f" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#050708" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="10" y1="8" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f3e5c5"/>
+      <stop offset="0.45" stop-color="#d9b879"/>
+      <stop offset="1" stop-color="#a8844a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1200" fill="#050708"/>
+  <rect width="1200" height="1200" fill="url(#glow)"/>
+  <circle cx="600" cy="600" r="528" fill="none" stroke="#3cc9b9" stroke-opacity="0.55" stroke-width="7.2"/>
+  <circle cx="600" cy="600" r="498" fill="none" stroke="#d9b879" stroke-opacity="0.45" stroke-width="3"/>
+  <!-- AVP mark from public/avp-mark.svg, scaled to 600 px -->
+  <g transform="translate(300 204) scale(9.375)">
+    <path d="M32 8 54 52H44L32 28 20 52H10L32 8Z" fill="url(#gold)"/>
+    <path d="M23 43h18" stroke="#f3e5c5" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="32" cy="17" r="2" fill="#f3e5c5"/>
+  </g>
+  <text x="624" y="948" text-anchor="middle" fill="#3cc9b9" font-family="'Space Mono', ui-monospace, monospace" font-size="102" letter-spacing="48">AVP</text>
+</svg>
