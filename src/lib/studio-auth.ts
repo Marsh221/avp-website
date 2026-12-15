@@ -9,7 +9,7 @@ const SESSION_SECONDS = 60 * 60 * 12;
 function configuration() {
   const password = process.env.AVP_STUDIO_PASSWORD;
   const secret = process.env.AVP_STUDIO_SESSION_SECRET;
-  return password && secret && secret.length >= 32 ? { password, secret } : null;
+  return password && password.length >= 16 && secret && secret.length >= 32 ? { password, secret } : null;
 }
 
 function signature(expires: string, secret: string) {
