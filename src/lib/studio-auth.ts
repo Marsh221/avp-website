@@ -36,6 +36,7 @@ export const getStudioSessionState = createServerFn({ method: "GET" }).handler(a
 export const loginStudio = createServerFn({ method: "POST" })
   .validator(z.object({ password: z.string().min(1).max(256) }))
   .handler(async ({ data }) => {
+    setResponseHeader("Cache-Control", "no-store");
     const config = configuration();
     if (!config) return { ok: false as const, reason: "not_configured" as const };
     const supplied = Buffer.from(data.password);
