@@ -13,15 +13,16 @@ export default defineConfig({
       autoSubfolderIndex: true,
       autoStaticPathsDiscovery: true,
       crawlLinks: true,
-      filter: ({ path }) => !path.includes("/downloads/"),
+      filter: ({ path }) =>
+        !/^\/(?:avp-website\/)?(?:studio|downloads)(?:\/|$)/.test(path),
       concurrency: 4,
       retryCount: 2,
       failOnError: true,
     },
   },
   vite: {
-    // GitHub project Pages serves this repository beneath this path.
-    base: "/avp-website/",
+    // Vercel serves the site at the domain root; GitHub project Pages uses a subpath.
+    base: process.env.VERCEL === "1" ? "/" : "/avp-website/",
     // Override the wrapper's default Cloudflare preset for static prerendering.
     plugins: [nitro({ preset: "node-server" })],
   },
