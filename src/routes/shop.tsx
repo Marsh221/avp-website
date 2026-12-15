@@ -3,7 +3,7 @@ import { ArrowUpRight, Sparkles, ShieldCheck, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CollectionGrid } from "@/components/art-gallery";
 import { StorefrontGrid } from "@/components/storefront";
-import { PAYHIP_STORE_URL, pageHead } from "@/lib/art-content";
+import { PAYHIP_STORE_URL, pageHead, heroImage } from "@/lib/art-content";
 import { storefrontProducts } from "@/lib/storefront-content";
 
 export const Route = createFileRoute("/shop")({
@@ -26,7 +26,7 @@ function Shop() {
           </div>
           <div className="avp-shop-trust"><span><ShieldCheck/> Secure checkout via Payhip</span><span><Download/> Instant digital downloads</span></div>
         </div>
-        <div className="avp-shop-hero-art" aria-hidden="true"><div className="avp-shop-art-frame"><div className="avp-shop-art-caption">AVP / DIGITAL WORLDS · 2026</div></div></div>
+        <div className="avp-shop-hero-art" aria-hidden="true"><div className="avp-shop-art-frame"><img src={heroImage} alt="" /><div className="avp-shop-art-caption">AVP / DIGITAL WORLDS · 2026</div></div></div>
       </section>
       {storefrontProducts.length > 0 ? (
         <section className="avp-shop-products" aria-labelledby="shop-catalogue-title">
