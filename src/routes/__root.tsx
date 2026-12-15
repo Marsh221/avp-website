@@ -136,7 +136,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   // The dev-only /studio dashboard has its own shell; production never matches it.
-  const isStudio = import.meta.env.DEV && /^\/(?:avp-website\/)?studio(?:\/|$)/.test(pathname);
+  const isStudio = /^\/(?:avp-website\/)?studio(?:\/|$)/.test(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>

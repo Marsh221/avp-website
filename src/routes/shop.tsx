@@ -1,55 +1,49 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { PageIntro } from "@/components/art-gallery";
-import { ShopButton } from "@/components/site-shell";
+import { ArrowUpRight, Sparkles, ShieldCheck, Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CollectionGrid } from "@/components/art-gallery";
 import { StorefrontGrid } from "@/components/storefront";
-import { PAYHIP_STORE_URL, pageHead } from "@/lib/art-content";
+import { PAYHIP_STORE_URL, pageHead, heroImage } from "@/lib/art-content";
 import { storefrontProducts } from "@/lib/storefront-content";
 
 export const Route = createFileRoute("/shop")({
-  head: () =>
-    pageHead(
-      "Shop",
-      "AVP digital editions, wallpapers and posters are sold through the official Art Visionary Pixel store on Payhip.",
-    ),
+  head: () => pageHead("The AVP Store", "Discover digital art editions, cinematic wallpapers and collectible visual worlds from Art Visionary Pixel."),
   component: Shop,
 });
 
 function Shop() {
   return (
-    <main className="inner-page">
-      <PageIntro eyebrow="The official store" title="Our store lives on Payhip.">
-        Digital editions, wallpaper packs and printable posters are sold exclusively through the
-        AVP store on Payhip. Purchases, payments and downloads all happen there.
-      </PageIntro>
-      <div className="flex flex-col items-start gap-4">
-        {PAYHIP_STORE_URL ? (
-          <>
-            <ShopButton />
-            <p className="text-sm text-muted-foreground">Opens the Payhip store in a new tab.</p>
-          </>
-        ) : null}
-        <Link to="/collections" className="editorial-link mt-4">
-          Browse the collections
-        </Link>
-      </div>
-      {storefrontProducts.length > 0 && (
-        <section className="shop-catalogue" aria-labelledby="shop-catalogue-title">
-          <div className="section-top">
-            <div>
-              <div className="eyebrow">Available now</div>
-              <h2 id="shop-catalogue-title">Digital editions</h2>
-            </div>
-            <span className="art-meta">
-              {String(storefrontProducts.length).padStart(2, "0")} PRODUCTS ON PAYHIP
-            </span>
+    <main className="avp-shop-page">
+      <section className="avp-shop-hero">
+        <div className="avp-shop-hero-glow" />
+        <div className="avp-shop-hero-copy">
+          <div className="eyebrow">THE ART VISIONARY PIXEL STORE</div>
+          <h1>Bring a little<br/><em>wonder home.</em></h1>
+          <p>Digital art for the spaces you inhabit and the worlds you imagine. Discover original visual collections, cinematic wallpapers and downloadable editions.</p>
+          <div className="avp-shop-actions">
+            {PAYHIP_STORE_URL && <Button variant="editorial" asChild><a href={PAYHIP_STORE_URL} target="_blank" rel="noopener noreferrer">Explore the AVP store <ArrowUpRight/></a></Button>}
+            <Link to="/collections" className="editorial-link">Explore the art <ArrowUpRight size={15}/></Link>
           </div>
-          <StorefrontGrid products={storefrontProducts} />
-          <p className="shop-note">
-            Checkout, payment and your download are handled securely by Payhip. Each button opens
-            that product’s page on Payhip in a new tab.
-          </p>
+          <div className="avp-shop-trust"><span><ShieldCheck/> Secure checkout via Payhip</span><span><Download/> Instant digital downloads</span></div>
+        </div>
+        <div className="avp-shop-hero-art" aria-hidden="true"><div className="avp-shop-art-frame"><img src={heroImage} alt="" /><div className="avp-shop-art-caption">AVP / DIGITAL WORLDS · 2026</div></div></div>
+      </section>
+      {storefrontProducts.length > 0 ? (
+        <section className="avp-shop-products" aria-labelledby="shop-catalogue-title">
+          <div className="section-top"><div><div className="eyebrow">Curated digital editions</div><h2 id="shop-catalogue-title">The collection.</h2></div><span className="art-meta">{String(storefrontProducts.length).padStart(2,"0")} AVAILABLE EDITIONS</span></div>
+          <StorefrontGrid products={storefrontProducts}/>
+          <p className="shop-note">Checkout, payment and your download are handled securely by Payhip. Each product link opens its verified listing.</p>
+        </section>
+      ) : (
+        <section className="avp-shop-featured">
+          <div className="avp-shop-section-heading"><div><div className="eyebrow">Explore the AVP universe</div><h2>Find your <em>world.</em></h2><p>Browse the collections and choose the artwork that speaks to you.</p></div><Sparkles/></div>
+          <CollectionGrid/>
         </section>
       )}
+      <section className="avp-shop-bottom">
+        <div><div className="eyebrow">A piece of another world</div><h2>Art that stays<br/><em>with you.</em></h2><p>Discover distinctive digital art made to bring atmosphere, imagination and character to your screens and spaces.</p></div>
+        <div className="avp-shop-bottom-action">{PAYHIP_STORE_URL && <Button variant="editorial" asChild><a href={PAYHIP_STORE_URL} target="_blank" rel="noopener noreferrer">Visit the official store <ArrowUpRight/></a></Button>}<Link to="/contact" className="editorial-link">Questions? Contact AVP</Link></div>
+      </section>
     </main>
   );
 }
