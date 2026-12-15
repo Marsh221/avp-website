@@ -1,17 +1,19 @@
-import { createFileRoute, lazyRouteComponent, notFound } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { getStudioSessionState } from "@/lib/studio-auth";
+import { StudioPrivate } from "@/components/studio/studio-private";
 
-// Dev-only studio route: production builds drop the dynamic import below and 404 here.
 export const Route = createFileRoute("/studio")({
-  beforeLoad: () => {
-    if (!import.meta.env.DEV) throw notFound();
-  },
+  loader: () => getStudioSessionState(),
   head: () => ({
     meta: [
-      { title: "Studio — AVP Creative Studio" },
+      { title: "AVP Creative Studio" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
-  component: import.meta.env.DEV
-    ? lazyRouteComponent(() => import("@/components/studio/studio-layout"), "StudioLayout")
-    : () => null,
+  component: StudioRoute,
 });
+
+function StudioRoute() {
+  const state = Route.useLoaderData();
+  return <StudioPrivate configured={state.configured} authenticated={state.authenticated} />;
+}
