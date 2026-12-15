@@ -864,7 +864,7 @@
 .avp-shop-trust span{display:flex;align-items:center;gap:8px}.avp-shop-trust svg{width:15px;height:15px;color:#70d5ca}
 .avp-shop-hero-art{height:430px;display:grid;place-items:center;position:relative}
 .avp-shop-art-frame{width:min(100%,350px);height:410px;position:relative;border:1px solid rgba(112,208,198,.36);border-radius:180px 180px 16px 16px;padding:10px;background:linear-gradient(145deg,rgba(75,169,159,.16),rgba(11,19,24,.4));box-shadow:0 0 90px rgba(42,157,149,.12),inset 0 0 35px rgba(84,188,177,.08)}
-.avp-shop-art-frame:before{content:"";position:absolute;inset:10px;border-radius:170px 170px 10px 10px;background-image:linear-gradient(180deg,rgba(7,15,18,.02),rgba(7,15,18,.58)),url('/images/hero.jpg');background-size:cover;background-position:center;border:1px solid rgba(190,232,224,.13)}
+.avp-shop-art-frame:before{content:"";position:absolute;inset:10px;border-radius:170px 170px 10px 10px;background:linear-gradient(180deg,rgba(7,15,18,.02),rgba(7,15,18,.58));border:1px solid rgba(190,232,224,.13)}
 .avp-shop-art-caption{position:absolute;z-index:1;bottom:26px;left:25px;font:8px monospace;letter-spacing:1.5px;color:#d0e9e3}
 .avp-shop-products,.avp-shop-featured{padding:88px 7%}
 .avp-shop-products .section-top h2,.avp-shop-section-heading h2{font:clamp(42px,5vw,62px)/1.05 Georgia,serif;margin-top:15px}
