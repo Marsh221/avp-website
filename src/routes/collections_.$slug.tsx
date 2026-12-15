@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import { collections, pageHead } from "@/lib/art-content";
+import { productForCollection } from "@/lib/storefront-content";
 import { PageIntro } from "@/components/art-gallery";
 import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/collections_/$slug")({
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/collections_/$slug")({
 });
 function Collection() {
   const c = Route.useLoaderData();
+  const product = productForCollection(c.slug);
   return (
     <main className="inner-page">
       <Link to="/collections" className="editorial-link mb-8">
@@ -34,9 +36,17 @@ function Collection() {
           <p className="body-copy">Explore all four artworks in this AVP collection. Each image is presented in its original vertical composition.</p>
           <p className="art-meta mt-6">DIGITAL ART COLLECTION · AVP STUDIO</p>
           <div className="mt-7 flex flex-wrap gap-4">
-            <Button asChild variant="editorial">
-              <Link to="/shop">Visit the shop <ArrowUpRight /></Link>
-            </Button>
+            {product ? (
+              <Button asChild variant="editorial">
+                <a href={product.payhipUrl} target="_blank" rel="noopener noreferrer">
+                  Buy the {product.typeLabel.toLowerCase()} <ArrowUpRight />
+                </a>
+              </Button>
+            ) : (
+              <Button asChild variant="editorial">
+                <Link to="/shop">Visit the shop <ArrowUpRight /></Link>
+              </Button>
+            )}
             <Link to="/contact" className="editorial-link">Enquire about this collection</Link>
           </div>
         </div>

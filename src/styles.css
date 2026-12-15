@@ -1,5 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
+/* The dev-only studio uses its own plain CSS; keep its wording out of public utilities. */
+@source not "../src/components/studio";
 @import "tw-animate-css";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
@@ -752,4 +754,99 @@
 @media (max-width: 480px) {
   .collection-artworks-grid { gap: 24px 14px; }
   .collection-artwork h3 { font-size: 20px; }
+}
+
+/* Storefront: products live on Payhip (rendered only when listings exist). */
+.shop-catalogue {
+  margin-top: 96px;
+}
+.shop-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 32px 24px;
+}
+.shop-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  height: 100%;
+  border: 1px solid var(--border);
+  background: var(--secondary);
+}
+.shop-card-media {
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+}
+.shop-card-media > img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+.shop-card-thumbs {
+  position: absolute;
+  inset: auto 10px 10px 10px;
+  display: flex;
+  gap: 6px;
+}
+.shop-card-thumbs img {
+  width: 30%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border: 1px solid oklch(0.96 0.012 95 / 35%);
+  box-shadow: 0 8px 20px oklch(0 0 0 / 45%);
+}
+.shop-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 22px;
+}
+.shop-card-body h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.05;
+}
+.shop-card-body .body-copy {
+  margin: 0;
+  font-size: 14px;
+}
+.shop-card-buy {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.shop-card-price {
+  font-family: var(--font-display);
+  font-size: 26px;
+}
+.shop-note {
+  margin-top: 28px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+@media (max-width: 560px) {
+  .shop-catalogue {
+    margin-top: 64px;
+  }
+  .shop-card {
+    grid-template-columns: 1fr;
+  }
+  .shop-card-media {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .shop-card-media > img {
+    aspect-ratio: 4 / 5;
+  }
 }

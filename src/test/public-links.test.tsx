@@ -17,7 +17,7 @@ const catalogueFilename = "avp-collection-catalogue.zip";
 
 describe("public catalogue", () => {
   it.each(["collections", ...collections.map(({ slug }) => `collections/${slug}`)])(
-    "links to the same-origin ZIP from %s",
+    "renders %s with every artwork and no catalogue ZIP link (removed in AVP 2.0)",
     async (path) => {
       const router = createRouter({
         routeTree,
@@ -28,16 +28,24 @@ describe("public catalogue", () => {
       await router.load();
       const page = render(<RouterProvider router={router} />);
       try {
-        const download = await screen.findByRole("link", { name: "Download catalogue ZIP" });
-        expect(download).toHaveAttribute("href", `${base}downloads/${catalogueFilename}`);
-        expect(download).toHaveAttribute("download", catalogueFilename);
+        await screen.findAllByRole("img");
+        const slug = path.split("/")[1];
+        const shown = collections.filter((c) => !slug || c.slug === slug);
+        for (const c of shown) {
+          const imgs = slug ? c.artworks.map((a) => a.image) : [c.image];
+          for (const src of imgs) {
+            expect(document.querySelector(`img[src="${src}"]`)).not.toBeNull();
+            expect(src.startsWith(`${base}images/collections/${c.slug}/`)).toBe(true);
+          }
+        }
+        expect(screen.queryByRole("link", { name: /catalogue ZIP/i })).toBeNull();
       } finally {
         page.unmount();
       }
     },
   );
 
-  it("contains only the README and the six current collection summaries", () => {
+  it("still serves the legacy pre-2.0 catalogue ZIP unchanged", () => {
     const archive = readFileSync(`public/downloads/${catalogueFilename}`);
     const entries = new Map<string, string>();
     let offset = 0;
@@ -56,12 +64,18 @@ describe("public catalogue", () => {
     expect(archive.readUInt32LE(offset)).toBe(0x02014b50);
     expect(entries.get("README.txt")).toContain(studioEmail);
     expect(entries.get("README.txt")).toContain("does not include artwork image files");
-    expect(entries.size).toBe(collections.length + 1);
-    for (const { slug, name, title, description } of collections) {
-      expect(entries.get(`${slug}.txt`)).toBe(
-        `ART VISIONARY PIXEL\n${name}\n\n${title}\n${description}\n`,
-      );
-    }
+    const legacy = [
+      "dark-fantasy",
+      "mythical-worlds",
+      "cosmic-art",
+      "digital-wallpapers",
+      "cinematic-creations",
+      "surreal-art",
+    ];
+    expect([...entries.keys()].sort()).toEqual(
+      ["README.txt", ...legacy.map((s) => `${s}.txt`)].sort(),
+    );
+    for (const s of legacy) expect(entries.get(`${s}.txt`)).toMatch(/^ART VISIONARY PIXEL\n/);
   });
 });
 

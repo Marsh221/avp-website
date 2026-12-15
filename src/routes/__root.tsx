@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -133,13 +134,16 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // The dev-only /studio dashboard has its own shell; production never matches it.
+  const isStudio = import.meta.env.DEV && /^\/(?:avp-website\/)?studio(?:\/|$)/.test(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <SiteHeader />
+      {!isStudio && <SiteHeader />}
       <Outlet />
-      <SiteFooter />
+      {!isStudio && <SiteFooter />}
     </QueryClientProvider>
   );
 }
