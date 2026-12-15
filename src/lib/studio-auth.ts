@@ -26,7 +26,8 @@ function validSession(token: string | undefined, secret: string) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-export const getStudioSessionState = createServerFn({ method: "GET" }).handler(async () => {\n  setResponseHeader("Cache-Control", "no-store");
+export const getStudioSessionState = createServerFn({ method: "GET" }).handler(async () => {
+  setResponseHeader("Cache-Control", "no-store");
   const config = configuration();
   if (!config) return { configured: false, authenticated: false };
   return { configured: true, authenticated: validSession(getCookie(COOKIE), config.secret) };
@@ -52,7 +53,8 @@ export const loginStudio = createServerFn({ method: "POST" })
     return { ok: true as const };
   });
 
-export const logoutStudio = createServerFn({ method: "POST" }).handler(async () => {\n  setResponseHeader("Cache-Control", "no-store");
+export const logoutStudio = createServerFn({ method: "POST" }).handler(async () => {
+  setResponseHeader("Cache-Control", "no-store");
   deleteCookie(COOKIE, { path: "/" });
   return { ok: true };
 });
